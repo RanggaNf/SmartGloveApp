@@ -1,0 +1,119 @@
+{
+  "model_version": "4.0-TCN-SE-Attention-WithRilis",
+  "tensorflow_version": "2.19.1",
+  "n_classes": null,
+  "input_shape": [300, 22],
+  "target_timesteps": 300,
+  "sample_rate_hz": 50,
+  "rilis_class": "rilis",
+  "rilis_label_index": null,
+  "gyro_trim_threshold": 1.2,
+  "trim_buffer_frames": 8,
+  "aug_factor_gesture": 12,
+  "aug_factor_rilis": 60,
+  "test_accuracy": null,
+  "best_val_accuracy": null,
+  "categories": ["angka", "huruf", "kata", "frasa", "kontrol"],
+  "feature_order": [
+    "flex1_L", "flex2_L", "flex3_L", "flex4_L", "flex5_L",
+    "accX_L", "accY_L", "accZ_L", "gyroX_L", "gyroY_L", "gyroZ_L",
+    "flex1_R", "flex2_R", "flex3_R", "flex4_R", "flex5_R",
+    "accX_R", "accY_R", "accZ_R", "gyroX_R", "gyroY_R", "gyroZ_R"
+  ],
+  "n_features": 22,
+  "preprocessing": {
+    "gyro_trim": {
+      "enabled": true,
+      "threshold_deg_s": 1.2,
+      "description": "Noise idle MPU6050 di-zero jika magnitude gyro < threshold"
+    },
+    "trim_prefix": {
+      "method": "deterministic",
+      "motion_threshold_factor": 0.8,
+      "min_flex_diff_threshold": 0.01,
+      "buffer_frames": 8,
+      "min_seq_length": 30
+    },
+    "resample": {
+      "target_timesteps": 300,
+      "interpolation": "linear"
+    },
+    "scaler": {
+      "type": "StandardScaler",
+      "fit_on": "train_only",
+      "params_file": "scaler_params.json"
+    },
+    "rilis_special": {
+      "no_trim": true,
+      "forced_gyro_zero": true,
+      "description": "Data rilis tidak di-trim prefix; gyro di-force 0.0 sebelum scaling"
+    }
+  },
+  "training": {
+    "epochs": 200,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "loss": "smooth_loss",
+    "early_stopping_patience": 15,
+    "monitor": "val_accuracy",
+    "test_size": 0.15,
+    "val_size": 0.15,
+    "random_seed": 42,
+    "fine_tune": {
+      "enabled": true,
+      "learning_rate": 0.0001,
+      "epochs": 30,
+      "patience": 8
+    }
+  },
+  "model_architecture": {
+    "type": "TCN + SE-Attention",
+    "description": "Temporal Convolutional Network dengan Squeeze-and-Excitation Attention",
+    "strategy": "OneDeviceStrategy (GPU) atau MirroredStrategy (multi-GPU)"
+  },
+  "tflite_f32_file": "smartglove_model_f32.tflite",
+  "tflite_int8_file": "smartglove_model_int8.tflite",
+  "artifacts": {
+    "keras_model": "smartglove_model.keras",
+    "best_model": "best_model.keras",
+    "best_model_finetuned": "best_model_finetuned.keras",
+    "savedmodel_dir": "smartglove_savedmodel/",
+    "label_map": "label_map.json",
+    "scaler_params": "scaler_params.json",
+    "training_log": "training_log.csv",
+    "eda_plot": "eda_seq_length.png",
+    "training_history_plot": "training_history.png",
+    "confusion_matrix_plot": "confusion_matrix_finetuned.png",
+    "preprocessed_data": "X_all_preprocessed_deterministic.npy",
+    "preprocessed_labels": "y_all_labels_deterministic.json",
+    "preprocessed_filenames": "file_names_deterministic.json"
+  },
+  "android_sliding_window": {
+    "strategy": "rilis-as-separator",
+    "window_size_frames": 30,
+    "step_size_frames": 6,
+    "conf_threshold": 0.65,
+    "confirm_count": 3,
+    "rilis_conf_threshold": 0.60,
+    "cooldown_frames": 15,
+    "description": "Sliding window 30 frame (step 6), inference ~3x/detik. Kata dikonfirmasi setelah 3x prediksi konsisten >= 65%. Rilis terdeteksi model → jeda antar kata otomatis."
+  },
+  "android_preprocessing_order": [
+    "1. Flex raw ADC → 0-1 (normalisasi kalibrasi)",
+    "2. Gyro trim: magnitude < 1.2 deg/s → 0.0 (noise MPU6050)",
+    "3. StandardScaler (gunakan mean & std dari scaler_params.json)",
+    "4. Masuk model TFLite"
+  ],
+  "notes": {
+    "v4_changes": [
+      "Kelas 'rilis' dimasukkan ke training via folder kontrol/",
+      "Gyro threshold diturunkan dari 3.0 ke 1.2 deg/s (lebih sensitif)",
+      "Trim buffer dinaikkan dari 5 ke 8 frame",
+      "Preprocessing dibuat DETERMINISTIK (hasil konsisten untuk input sama)",
+      "Panduan Android diperbarui dengan strategi sliding window berbasis kelas rilis"
+    ],
+    "rilis_data_requirement": "Minimal 5 file CSV di folder datashet/kontrol/ dengan prefix nama 'rilis_rep...'",
+    "android_latency_estimate": "Float32 estimasi Android: 3-5x lebih lambat dari Colab CPU"
+  }
+}

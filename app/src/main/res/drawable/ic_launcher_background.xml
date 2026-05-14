@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background utama: navy gelap -->
+    <path
+        android:fillColor="#0D1030"
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z" />
+
+    <!-- Overlay gradient violet kanan bawah -->
+    <path
+        android:fillAlpha="0.55"
+        android:pathData="M108,0 L108,108 L0,108 Z">
+        <gradient
+            android:startX="0"
+            android:startY="0"
+            android:endX="108"
+            android:endY="108"
+            android:type="linear">
+            <item android:offset="0" android:color="#0A1020" />
+            <item android:offset="1" android:color="#4F46E5" />
+        </gradient>
+    </path>
+
+    <!-- Accent cyan kiri atas -->
+    <path
+        android:fillColor="#06B6D4"
+        android:fillAlpha="0.15"
+        android:pathData="M0,0 L60,0 L0,60 Z" />
+
+    <!-- Glow lingkaran tengah -->
+    <path
+        android:fillColor="#6366F1"
+        android:fillAlpha="0.12"
+        android:pathData="M54,54 m-40,0 a40,40 0 1,0 80,0 a40,40 0 1,0 -80,0" />
+
+</vector>

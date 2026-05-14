@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema utama aplikasi (NoActionBar) -->
+    <style name="Theme.SmartGloveApp" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Tema Splash Screen — menggunakan SplashScreen API -->
+    <style name="Theme.SmartGloveApp.SplashScreen" parent="Theme.SplashScreen">
+        <!-- Icon splash: 200dp dengan background violet -->
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <!-- Background splash: deep navy -->
+        <item name="windowSplashScreenBackground">#0A1020</item>
+        <!-- Durasi animasi icon (ms) — maks 1000ms -->
+        <item name="windowSplashScreenAnimationDuration">700</item>
+        <!-- Tema setelah splash selesai -->
+        <item name="postSplashScreenTheme">@style/Theme.SmartGloveApp</item>
+    </style>
+
+</resources>

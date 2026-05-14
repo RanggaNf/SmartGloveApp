@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Glove tangan (palm + jari-jari) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,55 C34,47 40,42 47,42 L47,30 C47,27 49,25 52,25 C55,25 57,27 57,30 L57,38 C58,36 60,35 62,35 C65,35 67,37 67,40 L67,42 C68,40 70,39 72,39 C75,39 77,41 77,44 L77,47 C78,45 80,44 82,44 C85,44 87,46 87,49 L87,62 C87,74 77,83 65,83 L55,83 C44,83 34,74 34,63 Z" />
+
+    <!-- Jari telunjuk detail -->
+    <path
+        android:fillColor="#C7D2FE"
+        android:pathData="M50,42 L50,30 C50,28.3 51.3,27 53,27 C54.7,27 56,28.3 56,30 L56,42 Z" />
+
+    <!-- Detail garis tangan -->
+    <path
+        android:fillColor="#818CF8"
+        android:strokeColor="#818CF8"
+        android:strokeWidth="1.5"
+        android:fillAlpha="0.4"
+        android:pathData="M45,55 C45,55 47,65 55,68 M55,55 C55,55 56,65 62,68" />
+
+    <!-- Kilap / highlight -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.3"
+        android:pathData="M38,55 C38,50 42,46 47,46 L47,50 C44,50 42,52 42,55 Z" />
+
+    <!-- Sinyal WiFi kecil di sudut kanan atas -->
+    <path
+        android:pathData="M76,22 C76,22 80,25 80,30 C80,35 76,38 76,38"
+        android:strokeColor="#34D399"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+    <path
+        android:pathData="M71,25 C71,25 74,27 74,30 C74,33 71,35 71,35"
+        android:strokeColor="#34D399"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent" />
+
+    <!-- Titik tengah WiFi (converted from circle) -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M67,30 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+
+</vector>

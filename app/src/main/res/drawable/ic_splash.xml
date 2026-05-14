@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Lingkaran glow background -->
+    <path
+        android:fillColor="#6366F1"
+        android:fillAlpha="0.15"
+        android:pathData="M100,100 m-90,0 a90,90 0 1,0 180,0 a90,90 0 1,0 -180,0" />
+
+    <!-- Telapak tangan -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="
+          M65,105
+          C65,88 78,78 90,78
+          L90,55 C90,50 93,47 97,47 C101,47 104,50 104,55
+          L104,72 C106,69 109,67 113,67 C117,67 120,70 120,74
+          L120,76 C122,73 125,72 129,72 C133,72 136,75 136,79
+          L136,82 C138,79 141,78 145,78 C149,78 152,81 152,85
+          L152,105 C152,124 137,140 118,140
+          L105,140
+          C84,140 65,124 65,105 Z" />
+
+    <!-- Highlight jari telunjuk -->
+    <path
+        android:fillColor="#C7D2FE"
+        android:pathData="M92,78 L92,56 C92,51 94,49 97,49 C100,49 102,51 102,56 L102,78 Z" />
+
+    <!-- Garis detail telapak -->
+    <path
+        android:strokeColor="#818CF8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M84,108 C84,108 87,122 97,127" />
+    <path
+        android:strokeColor="#818CF8"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M105,108 C105,108 107,122 114,127" />
+
+    <!-- Kilap kiri -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.25"
+        android:pathData="M69,105 C69,92 78,84 90,83 L90,88 C80,89 73,96 73,105 Z" />
+
+    <!-- Titik sinyal WiFi kanan atas (converted from circle) -->
+    <path
+        android:fillColor="#34D399"
+        android:pathData="M148,52 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <path
+        android:strokeColor="#34D399"
+        android:strokeWidth="4.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M138,44 C138,44 144,40 148,40 C152,40 158,44 158,44" />
+    <path
+        android:strokeColor="#34D399"
+        android:strokeWidth="3.5"
+        android:strokeLineCap="round"
+        android:fillColor="@android:color/transparent"
+        android:pathData="M141,49 C141,49 144,46 148,46 C152,46 155,49 155,49" />
+
+</vector>
